@@ -1,0 +1,261 @@
+/* 整體背景與字體 */
+body {
+    margin: 0;
+    font-family: Arial, "微軟正黑體", sans-serif;
+    background-color: #e6e6e6;
+}
+
+/* 上方綠色列 */
+.top-bar {
+    background-color: #00c853;
+    color: #ffffff;
+    padding: 10px 16px;
+}
+
+.top-bar-logo {
+    font-weight: 700;
+    font-size: 20px;
+}
+
+/* 中央白框（像 KKTIX 那塊） */
+.main-wrapper {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    padding: 18px 20px 26px;
+    box-sizing: border-box;
+}
+
+/* 每一頁 */
+.step-section {
+    width: 100%;
+}
+
+/* 第一張圖：綠色大框 */
+.hero-box {
+    background-color: #8fd492;
+    text-align: center;
+    padding: 18px 10px 22px;
+    border-radius: 4px;
+    color: #ffffff;
+}
+
+.hero-title {
+    margin: 0 0 4px;
+    font-size: 22px;
+}
+
+.hero-subtitle {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.hero-desc {
+    margin: 0 0 4px;
+    font-size: 13px;
+}
+
+.hero-sale-time {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 倒數輸入區 → 做成像白色按鈕 */
+.count-input-row {
+    margin-bottom: 8px;
+}
+
+.count-input-like-btn {
+    width: 230px;
+    padding: 8px 10px;
+    border-radius: 20px;
+    border: none;
+    font-size: 13px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+/* 藍色倒數按鈕 */
+.btn-blue {
+    margin-top: 6px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: none;
+    background-color: #3b7ddd;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* 倒數文字 */
+.count-display {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* 活動詳細文字（綠框下方） */
+.event-detail {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* 流程小圓鈕列（底部那排 icon） */
+.flow-tabs {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #777777;
+}
+
+.flow-tab {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 20px;
+    background-color: #f0f0f0;
+    margin: 0 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.flow-tab.active {
+    background-color: #00c853;
+    color: #ffffff;
+}
+
+.flow-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* 下方「開始選位」按鈕 */
+.go-next-wrapper {
+    margin-top: 16px;
+    text-align: left;
+}
+
+.btn-green {
+    padding: 8px 22px;
+    border-radius: 4px;
+    border: none;
+    background-color: #00c853;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-green:disabled {
+    background-color: #bdbdbd;
+    cursor: not-allowed;
+}
+
+/* 第二張圖：座位選擇排版 */
+.seat-layout {
+    margin-top: 10px;
+    display: flex;
+    gap: 20px;
+}
+
+/* 左邊大白區 */
+.seat-map {
+    flex: 1;
+    min-height: 280px;
+    border: 1px solid #dddddd;
+    background-color: #ffffff;
+}
+
+/* 右邊票種表格 */
+.ticket-panel {
+    flex: 1;
+    border: 1px solid #dddddd;
+    background-color: #fafafa;
+    font-size: 13px;
+}
+
+/* 表頭 & 列：用 grid 排成 4 欄 */
+.ticket-header,
+.ticket-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.4fr;
+    align-items: center;
+    padding: 6px 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.ticket-header {
+    font-weight: 600;
+    background-color: #f0f0f0;
+}
+
+.col-qty {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+/* 數量按鈕 */
+.qty-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 2px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+}
+
+.qty-value {
+    min-width: 16px;
+    text-align: center;
+}
+
+/* 底部勾選與下一步 */
+.bottom-row {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.bottom-row.center {
+    text-align: center;
+}
+
+.agree-row input {
+    margin-right: 4px;
+}
+
+/* 顯示用時 */
+.time-result {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 共用 */
+.hidden {
+    display: none;
+}
+
+.center {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .seat-layout {
+        flex-direction: column;
+    }
+}

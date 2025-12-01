@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>搶票練習場 - 模擬 KKTIX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 上方綠色 KKTIX 列 -->
+    <header class="top-bar">
+        <div class="top-bar-logo">KKTIX</div>
+    </header>
+
+    <main class="main-wrapper">
+        <!-- 第一步：倒數頁（像第一張圖） -->
+        <section id="step1" class="step-section">
+            <div class="hero-box">
+                <h2 class="hero-title">搶票練習場</h2>
+                <p class="hero-subtitle">練習購票流程，提升搶票技巧！</p>
+                <p class="hero-desc">
+                    目前版本：TOMORROW X TOGETHER WORLD TOUR &lt;ACT : TOMORROW&gt; IN TAIPEI
+                </p>
+                <p class="hero-sale-time">
+                    售票時間：2025.10.24（五）14:00 - 20:00
+                </p>
+
+                <div class="count-input-row">
+                    <input
+                        id="count-input"
+                        type="number"
+                        min="1"
+                        placeholder="請輸入倒數秒數（預設 10 秒）"
+                        class="count-input-like-btn"
+                    >
+                </div>
+                <button id="start-count-btn" class="btn-blue">開始倒數計時</button>
+
+                <p id="count-display" class="count-display"></p>
+            </div>
+
+            <div class="event-detail">
+                <p>【門票】2025 N.FLYING LIVE '&CON4:FULL CIRCLE' in KAOHSIUNG</p>
+                <p>開演時間　2025/11/15 18:30 (+0800)</p>
+                <p>活動地點　高雄流行音樂中心 / 高雄市鹽埕區</p>
+                <p>主辦單位　KKLIVE Taiwan</p>
+                <p>取票方式　全家便利商店 FamiPort 取票 / 信用卡</p>
+            </div>
+
+            <!-- 底下流程圓鈕區（簡化版） -->
+            <div class="flow-tabs">
+                <div class="flow-tab active">
+                    <span class="flow-circle">1</span>
+                    選擇場次
+                </div>
+                <div class="flow-tab">
+                    <span class="flow-circle">2</span>
+                    劃位
+                </div>
+                <div class="flow-tab">
+                    <span class="flow-circle">3</span>
+                    填寫資料
+                </div>
+                <div class="flow-tab">
+                    <span class="flow-circle">4</span>
+                    取票繳費
+                </div>
+            </div>
+
+            <!-- 倒數結束後才可以按 -->
+            <div class="go-next-wrapper">
+                <button id="go-seat-btn" class="btn-green" disabled>開始選位</button>
+            </div>
+        </section>
+
+        <!-- 第二步：選位頁（像第二張圖） -->
+        <section id="step2" class="step-section hidden">
+            <div class="seat-layout">
+                <!-- 左邊大白區（座位圖） -->
+                <div class="seat-map"></div>
+
+                <!-- 右邊票種表格 -->
+                <div class="ticket-panel">
+                    <div class="ticket-header">
+                        <span class="col-type">票種</span>
+                        <span class="col-seat">座位</span>
+                        <span class="col-price">票價</span>
+                        <span class="col-qty">張數</span>
+                    </div>
+
+                    <div class="ticket-row">
+                        <span class="col-type">VIP</span>
+                        <span class="col-seat">A 區</span>
+                        <span class="col-price">3200</span>
+                        <div class="col-qty">
+                            <button class="qty-btn minus" type="button">-</button>
+                            <span class="qty-value">0</span>
+                            <button class="qty-btn plus" type="button">+</button>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <span class="col-type">普通</span>
+                        <span class="col-seat">B 區</span>
+                        <span class="col-price">2200</span>
+                        <div class="col-qty">
+                            <button class="qty-btn minus" type="button">-</button>
+                            <span class="qty-value">0</span>
+                            <button class="qty-btn plus" type="button">+</button>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <span class="col-type">後排</span>
+                        <span class="col-seat">C 區</span>
+                        <span class="col-price">1200</span>
+                        <div class="col-qty">
+                            <button class="qty-btn minus" type="button">-</button>
+                            <span class="qty-value">0</span>
+                            <button class="qty-btn plus" type="button">+</button>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <span class="col-type">限量區</span>
+                        <span class="col-seat">D 區</span>
+                        <span class="col-price">800</span>
+                        <div class="col-qty">
+                            <button class="qty-btn minus" type="button">-</button>
+                            <span class="qty-value">0</span>
+                            <button class="qty-btn plus" type="button">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部勾選 + 下一步（像第 2 張圖） -->
+            <div class="bottom-row">
+                <label class="agree-row">
+                    <input type="checkbox" id="agree">
+                    我已確認以上票種與張數選擇無誤。
+                </label>
+            </div>
+
+            <div class="bottom-row center">
+                <button id="next-btn" class="btn-green">下一步</button>
+            </div>
+
+            <!-- 顯示用時時間 -->
+            <div id="time-result" class="time-result"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
